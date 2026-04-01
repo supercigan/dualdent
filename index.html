@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUALDENT s.r.o. — Zubní ordinace Uherské Hradiště</title>
+  <meta name="description" content="Moderní zubní ordinace v Uherském Hradišti. Záchovná a estetická stomatologie, protetika, endodoncie, bělení zubů. MUDr. Kliment a MUDr. Stašková." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS CUSTOM PROPERTIES ===== */
+    :root {
+      --color-primary: #1B3A5C;
+      --color-accent: #2A9D8F;
+      --color-gold: #C9A96E;
+      --color-bg: #F5F7FA;
+      --color-white: #FFFFFF;
+      --color-dark: #1A2332;
+      --color-gray: #6B7280;
+      --color-light: #EEF2F7;
+      --color-border: #DDE3EC;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --shadow-sm: 0 1px 3px rgba(27,58,92,0.08);
+      --shadow-md: 0 4px 16px rgba(27,58,92,0.12);
+      --shadow-lg: 0 8px 32px rgba(27,58,92,0.16);
+      --radius: 12px;
+      --transition: 0.3s ease;
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--color-dark);
+      background: var(--color-bg);
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3 { font-family: var(--font-heading); line-height: 1.25; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 600; }
+    h3 { font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 600; }
+
+    /* ===== SECTION LABEL ===== */
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 12px;
+    }
+    .section-title { color: var(--color-primary); margin-bottom: 16px; }
+    .section-subtitle { color: var(--color-gray); font-size: 1.05rem; max-width: 560px; }
+    .section-header { margin-bottom: 56px; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-subtitle { margin: 0 auto; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 28px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--color-accent);
+      color: var(--color-white);
+      border-color: var(--color-accent);
+    }
+    .btn-primary:hover {
+      background: #228B7E;
+      border-color: #228B7E;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(42,157,143,0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--color-white);
+      border-color: rgba(255,255,255,0.6);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: var(--color-white);
+    }
+    .btn-gold {
+      background: var(--color-gold);
+      color: var(--color-primary);
+      border-color: var(--color-gold);
+    }
+    .btn-gold:hover {
+      background: #B8935C;
+      border-color: #B8935C;
+      transform: translateY(-2px);
+    }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0;
+      transition: all var(--transition);
+    }
+    .nav.scrolled {
+      background: rgba(27,58,92,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      padding: 0 24px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--color-accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-icon svg { width: 22px; height: 22px; }
+    .logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--color-white);
+      letter-spacing: 0.02em;
+    }
+    .logo-sub {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      display: block;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 2px;
+      background: var(--color-accent);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+    .nav-links a:hover { color: var(--color-white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta { margin-left: 8px; }
+
+    /* ===== HAMBURGER ===== */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-white);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0; bottom: 0;
+      background: var(--color-primary);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .mobile-menu a {
+      color: rgba(255,255,255,0.9);
+      font-size: 1.3rem;
+      font-weight: 500;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .mobile-menu a:hover { color: var(--color-accent); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0D2440 0%, #1B3A5C 50%, #1D4A6A 100%);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(42,157,143,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(201,169,110,0.08) 0%, transparent 40%),
+        radial-gradient(circle at 60% 80%, rgba(42,157,143,0.06) 0%, transparent 40%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+    }
+    .hero .container { width: 100%; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(42,157,143,0.2);
+      border: 1px solid rgba(42,157,143,0.4);
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 28px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--color-accent);
+      border-radius: 50%;
+    }
+    .hero h1 {
+      color: var(--color-white);
+      margin-bottom: 24px;
+    }
+    .hero h1 span { color: var(--color-gold); }
+    .hero-desc {
+      color: rgba(255,255,255,0.72);
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll svg { width: 20px; height: 20px; }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== ALERT BANNER ===== */
+    .alert-banner {
+      background: linear-gradient(135deg, var(--color-gold), #B8935C);
+      padding: 16px 24px;
+      text-align: center;
+    }
+    .alert-banner p {
+      color: var(--color-primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 96px 0; }
+    section:nth-child(even) { background: var(--color-white); }
+
+    /* ===== O NÁS ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card {
+      background: var(--color-primary);
+      border-radius: var(--radius);
+      padding: 48px 40px;
+      color: var(--color-white);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 200px; height: 200px;
+      background: rgba(42,157,143,0.15);
+      border-radius: 50%;
+    }
+    .about-card-title {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--color-gold);
+      margin-bottom: 12px;
+    }
+    .about-card-text {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .about-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 32px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .about-content .section-subtitle { margin-bottom: 24px; }
+    .about-features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .about-feature-icon {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      background: rgba(42,157,143,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-feature-icon svg { width: 20px; height: 20px; color: var(--color-accent); }
+    .about-feature h4 { font-size: 0.95rem; font-weight: 600; color: var(--color-primary); margin-bottom: 2px; }
+    .about-feature p { font-size: 0.88rem; color: var(--color-gray); }
+
+    /* ===== SERVICES ===== */
+    .services-bg { background: var(--color-bg); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-gold));
+      transform: scaleX(0);
+      transition: transform var(--transition);
+      transform-origin: left;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(42,157,143,0.1);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .service-icon svg { width: 28px; height: 28px; color: var(--color-accent); }
+    .service-card h3 { color: var(--color-primary); margin-bottom: 10px; }
+    .service-card p { color: var(--color-gray); font-size: 0.92rem; line-height: 1.65; }
+
+    /* ===== DOCTORS ===== */
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .doctor-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+    .doctor-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .doctor-header {
+      background: linear-gradient(135deg, var(--color-primary), #265C8A);
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .doctor-header::after {
+      content: '';
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 120px; height: 120px;
+      background: rgba(42,157,143,0.15);
+      border-radius: 50%;
+    }
+    .doctor-avatar {
+      width: 72px; height: 72px;
+      background: rgba(42,157,143,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      border: 3px solid rgba(255,255,255,0.2);
+    }
+    .doctor-avatar svg { width: 36px; height: 36px; color: var(--color-white); }
+    .doctor-name {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 4px;
+    }
+    .doctor-title { color: rgba(255,255,255,0.65); font-size: 0.85rem; }
+    .doctor-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--color-gold);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 12px;
+    }
+    .doctor-body { padding: 28px 32px; }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table tr {
+      border-bottom: 1px solid var(--color-border);
+    }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td {
+      padding: 10px 0;
+      font-size: 0.9rem;
+    }
+    .hours-table td:first-child {
+      color: var(--color-gray);
+      font-weight: 500;
+      width: 40%;
+    }
+    .hours-table td:last-child {
+      color: var(--color-primary);
+      font-weight: 600;
+      text-align: right;
+    }
+    .closed { color: var(--color-gray) !important; font-style: italic; font-weight: 400 !important; }
+
+    /* ===== INSURANCE ===== */
+    .insurance-bg { background: var(--color-bg); }
+    .insurance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .insurance-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+      transition: all var(--transition);
+    }
+    .insurance-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .insurance-card .ins-abbr {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+    }
+    .insurance-card .ins-name {
+      font-size: 0.82rem;
+      color: var(--color-gray);
+      line-height: 1.4;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 24px; }
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .contact-icon {
+      width: 48px; height: 48px;
+      min-width: 48px;
+      background: rgba(42,157,143,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-icon svg { width: 22px; height: 22px; color: var(--color-accent); }
+    .contact-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-gray);
+      margin-bottom: 4px;
+    }
+    .contact-value {
+      color: var(--color-primary);
+      font-weight: 500;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+    .contact-value a { color: var(--color-primary); transition: color var(--transition); }
+    .contact-value a:hover { color: var(--color-accent); }
+    .map-embed {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      height: 380px;
+    }
+    .map-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--color-primary);
+      padding: 48px 0 32px;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+    .footer-brand .logo-text { font-size: 1.4rem; }
+    .footer-desc {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      margin-top: 14px;
+      max-width: 280px;
+    }
+    .footer-col h4 {
+      color: var(--color-white);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 18px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.88rem;
+      transition: color var(--transition);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .footer-col ul li a:hover { color: var(--color-accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p { color: rgba(255,255,255,0.4); font-size: 0.82rem; }
+    .footer-bottom a { color: var(--color-accent); }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+    .fade-in-delay-5 { transition-delay: 0.5s; }
+    .fade-in-delay-6 { transition-delay: 0.6s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .insurance-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 64px 0; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .doctors-grid { grid-template-columns: 1fr; }
+      .insurance-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+      .map-embed { height: 280px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+      .footer-brand { grid-column: auto; }
+      .footer-desc { max-width: 100%; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .section-header { margin-bottom: 40px; }
+      .about-stats { gap: 16px; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .services-grid { grid-template-columns: 1fr; }
+      .insurance-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-item { flex-direction: column; gap: 8px; }
+    }
+
+    @media (max-width: 428px) {
+      .container { padding: 0 16px; }
+      section { padding: 52px 0; }
+      .service-card { padding: 24px 20px; }
+      .doctor-body { padding: 20px 24px; }
+      .doctor-header { padding: 28px 24px; }
+      .about-card { padding: 32px 24px; }
+      .insurance-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .insurance-card { padding: 18px 12px; }
+      .map-embed { height: 240px; }
+    }
+
+    @media (max-width: 375px) {
+      .container { padding: 0 14px; }
+      .logo-sub { display: none; }
+    }
+
+    @media (max-width: 320px) {
+      .container { padding: 0 12px; }
+      h1 { font-size: 1.75rem; }
+      .hero-badge { font-size: 0.7rem; padding: 6px 14px; }
+      .about-stats { flex-direction: column; gap: 16px; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:white">
+            <path d="M12 2C8 2 5 5 5 9c0 2.5 1 4.5 2.5 6C8.5 16.5 9 18 9 20v1h6v-1c0-2 .5-3.5 1.5-5C18 13.5 19 11.5 19 9c0-4-3-7-7-7z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="logo-text">DUALDENT</span>
+          <span class="logo-sub">s.r.o.</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#o-nas">O nás</a></li>
+        <li><a href="#sluzby">Služby</a></li>
+        <li><a href="#lekari">Lékaři</a></li>
+        <li><a href="#pojistovny">Pojišťovny</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <a href="tel:+420739790149" class="btn btn-primary nav-cta">Zavolat</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#o-nas">O nás</a>
+    <a href="#sluzby">Služby</a>
+    <a href="#lekari">Lékaři</a>
+    <a href="#pojistovny">Pojišťovny</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="tel:+420739790149" class="btn btn-primary" style="margin-top:8px">Zavolat nyní</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-grid"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge fade-in">Zubní ordinace v Uherském Hradišti</div>
+        <h1 class="fade-in fade-in-delay-1">Péče o váš <span>zdravý úsměv</span></h1>
+        <p class="hero-desc fade-in fade-in-delay-2">
+          Moderní stomatologická praxe s komplexní péčí pro dospělé i děti.
+          Individuální přístup, nejnovější technologie a spokojení pacienti — to je DUALDENT.
+        </p>
+        <div class="hero-actions fade-in fade-in-delay-3">
+          <a href="tel:+420739790149" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 012 2.22 2 2 0 014 .02h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+            Objednat se
+          </a>
+          <a href="#sluzby" class="btn btn-outline">Naše služby</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10l5 5 5-5"/></svg>
+    </div>
+  </section>
+
+  <!-- ALERT BANNER -->
+  <div class="alert-banner">
+    <p>⚠️ Ordinace momentálně nepřijímá nové pacienty — stop stav. Pro informace kontaktujte ordinaci telefonicky.</p>
+  </div>
+
+  <!-- O NÁS -->
+  <section id="o-nas">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual fade-in">
+          <div class="about-card">
+            <div class="about-card-title">Naše mise</div>
+            <p class="about-card-text">
+              Poskytujeme komplexní stomatologickou péči s důrazem na individuální přístup a pohodlí pacienta.
+              Využíváme moderní diagnostické a léčebné metody pro zajištění nejlepších výsledků.
+            </p>
+            <div class="about-stats">
+              <div class="stat">
+                <span class="stat-num">2</span>
+                <span class="stat-label">Lékaři</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num">6</span>
+                <span class="stat-label">Pojišťovny</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num">2</span>
+                <span class="stat-label">Ordinace</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-content fade-in fade-in-delay-2">
+          <span class="section-label">O ordinaci</span>
+          <h2 class="section-title">DUALDENT s.r.o.</h2>
+          <p class="section-subtitle">Moderní zubní ordinace s komplexní péčí pro celou rodinu. Provozujeme dvě ordinace — v Uherském Hradišti a Ostrožské Lhotě.</p>
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <div>
+                <h4>Péče pro dospělé i děti</h4>
+                <p>Komplexní stomatologie pro celou rodinu, od preventivních prohlídek až po pokročilé výkony.</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div>
+                <h4>Moderní technologie</h4>
+                <p>Vybavení ordinace odpovídá současným standardům pro přesnou diagnostiku a šetrnou léčbu.</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <h4>Smluvní ordinace</h4>
+                <p>Spolupracujeme s 6 zdravotními pojišťovnami včetně VZP ČR.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLUŽBY -->
+  <section id="sluzby" class="services-bg">
+    <div class="container">
+      <div class="section-header centered fade-in">
+        <span class="section-label">Co nabízíme</span>
+        <h2 class="section-title">Naše služby</h2>
+        <p class="section-subtitle">Poskytujeme komplexní stomatologickou péči s moderními metodami léčby.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-in fade-in-delay-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8 2 5 5 5 9c0 2.5 1 4.5 2.5 6C8.5 16.5 9 18 9 20v1h6v-1c0-2 .5-3.5 1.5-5C18 13.5 19 11.5 19 9c0-4-3-7-7-7z"/></svg>
+          </div>
+          <h3>Záchovná stomatologie</h3>
+          <p>Léčba zubního kazu, výplně, prevence — základní péče pro zachování zdravých zubů na celý život.</p>
+        </div>
+        <div class="service-card fade-in fade-in-delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h3>Estetická stomatologie</h3>
+          <p>Zkrášlení úsměvu moderními metodami — fazety, kompozitní úpravy, estetické výplně.</p>
+        </div>
+        <div class="service-card fade-in fade-in-delay-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+          </div>
+          <h3>Protetika</h3>
+          <p>Náhrada chybějících zubů — korunky, můstky, snímatelné protézy. Vrátíme vám funkční a estetický chrup.</p>
+        </div>
+        <div class="service-card fade-in fade-in-delay-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <h3>Parodontologie</h3>
+          <p>Léčba dásní a podpůrných tkání zubu. Prevence i terapie parodontitidy pro zdravé dásně.</p>
+        </div>
+        <div class="service-card fade-in fade-in-delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          </div>
+          <h3>Endodoncie</h3>
+          <p>Ošetření kořenových kanálků — zachraňujeme zuby, které by jinak musely být odstraněny.</p>
+        </div>
+        <div class="service-card fade-in fade-in-delay-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <h3>Bělení zubů</h3>
+          <p>Profesionální bělení pro zářivě bílý úsměv. Bezpečné a efektivní metody pod dohledem lékaře.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LÉKAŘI -->
+  <section id="lekari">
+    <div class="container">
+      <div class="section-header centered fade-in">
+        <span class="section-label">Náš tým</span>
+        <h2 class="section-title">Lékaři ordinace</h2>
+        <p class="section-subtitle">Zkušení stomatologové s individuálním přístupem ke každému pacientovi.</p>
+      </div>
+      <div class="doctors-grid">
+        <!-- MUDr. Kliment -->
+        <div class="doctor-card fade-in fade-in-delay-1">
+          <div class="doctor-header">
+            <div class="doctor-avatar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="doctor-name">MUDr. Jindřich Kliment</div>
+            <div class="doctor-title">Praktická stomatologie</div>
+            <a href="tel:+420739790149" class="doctor-phone">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 012 2.22 2 2 0 014 .02h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+              +420 739 790 149
+            </a>
+          </div>
+          <div class="doctor-body">
+            <table class="hours-table">
+              <tr><td>Pondělí</td><td>7:00 – 12:00</td></tr>
+              <tr><td>Úterý</td><td>12:00 – 18:00</td></tr>
+              <tr><td>Středa</td><td>7:00 – 12:00 <small style="color:var(--color-gray);font-weight:400">(Ostr. Lhota)</small></td></tr>
+              <tr><td>Čtvrtek</td><td>12:00 – 18:00</td></tr>
+              <tr><td>Pátek</td><td class="closed">Neordinuje</td></tr>
+            </table>
+          </div>
+        </div>
+        <!-- MUDr. Stašková -->
+        <div class="doctor-card fade-in fade-in-delay-2">
+          <div class="doctor-header">
+            <div class="doctor-avatar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="doctor-name">MUDr. Elen Stašková</div>
+            <div class="doctor-title">Praktická stomatologie</div>
+            <a href="tel:+420572540884" class="doctor-phone">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 012 2.22 2 2 0 014 .02h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+              +420 572 540 884
+            </a>
+          </div>
+          <div class="doctor-body">
+            <table class="hours-table">
+              <tr><td>Pondělí</td><td>12:00 – 18:00</td></tr>
+              <tr><td>Úterý</td><td>7:00 – 12:00</td></tr>
+              <tr><td>Středa</td><td>8:00 – 14:30</td></tr>
+              <tr><td>Čtvrtek</td><td>7:00 – 12:00</td></tr>
+              <tr><td>Pátek</td><td class="closed">Neordinuje</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POJIŠŤOVNY -->
+  <section id="pojistovny" class="insurance-bg">
+    <div class="container">
+      <div class="section-header centered fade-in">
+        <span class="section-label">Smluvní pojišťovny</span>
+        <h2 class="section-title">Spolupracující pojišťovny</h2>
+        <p class="section-subtitle">Jsme smluvní ordinace pro 6 zdravotních pojišťoven. Ošetření hrazené pojišťovnou je naší prioritou.</p>
+      </div>
+      <div class="insurance-grid">
+        <div class="insurance-card fade-in fade-in-delay-1">
+          <div class="ins-abbr">VZP</div>
+          <div class="ins-name">Všeobecná zdravotní pojišťovna ČR</div>
+        </div>
+        <div class="insurance-card fade-in fade-in-delay-2">
+          <div class="ins-abbr">VoZP</div>
+          <div class="ins-name">Vojenská zdravotní pojišťovna</div>
+        </div>
+        <div class="insurance-card fade-in fade-in-delay-3">
+          <div class="ins-abbr">ČPZP</div>
+          <div class="ins-name">Česká průmyslová zdravotní pojišťovna</div>
+        </div>
+        <div class="insurance-card fade-in fade-in-delay-1">
+          <div class="ins-abbr">OZP</div>
+          <div class="ins-name">Oborová zdravotní pojišťovna</div>
+        </div>
+        <div class="insurance-card fade-in fade-in-delay-2">
+          <div class="ins-abbr">ZPŠ</div>
+          <div class="ins-name">Zdravotní pojišťovna Škoda</div>
+        </div>
+        <div class="insurance-card fade-in fade-in-delay-3">
+          <div class="ins-abbr">RBP</div>
+          <div class="ins-name">RBP zdravotní pojišťovna</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Kontakt</span>
+        <h2 class="section-title">Kde nás najdete</h2>
+        <p class="section-subtitle">Dvě ordinace pro vaše pohodlí — v centru Uherského Hradiště i v Ostrožské Lhotě.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item fade-in fade-in-delay-1">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Hlavní ordinace</div>
+              <div class="contact-value">Masarykovo náměstí 157/8<br>686 01 Uherské Hradiště</div>
+            </div>
+          </div>
+          <div class="contact-item fade-in fade-in-delay-2">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Pobočka</div>
+              <div class="contact-value">Burešín 500<br>687 23 Ostrožská Lhota<br><small style="color:var(--color-gray)">(MUDr. Kliment — středy)</small></div>
+            </div>
+          </div>
+          <div class="contact-item fade-in fade-in-delay-3">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 012 2.22 2 2 0 014 .02h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Telefon</div>
+              <div class="contact-value">
+                <a href="tel:+420739790149">+420 739 790 149</a> <small style="color:var(--color-gray)">(MUDr. Kliment)</small><br>
+                <a href="tel:+420572540884">+420 572 540 884</a> <small style="color:var(--color-gray)">(MUDr. Stašková)</small>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item fade-in fade-in-delay-4">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><polyline points="8 21 12 17 16 21"/><line x1="12" y1="17" x2="12" y2="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">IČ</div>
+              <div class="contact-value">03582744</div>
+            </div>
+          </div>
+        </div>
+        <div class="map-embed fade-in fade-in-delay-2">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2613.7!2d17.4601!3d49.0721!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4713d78c4da5f0e7%3A0x1a!2sMasarykovo+n%C3%A1m%C4%9Bst%C3%AD+157%2F8%2C+686+01+Uhersk%C3%A9+Hradi%C5%A1t%C4%9B!5e0!3m2!1scs!2scz!4v1680000000000"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa — DUALDENT s.r.o.">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:white;width:22px;height:22px">
+                <path d="M12 2C8 2 5 5 5 9c0 2.5 1 4.5 2.5 6C8.5 16.5 9 18 9 20v1h6v-1c0-2 .5-3.5 1.5-5C18 13.5 19 11.5 19 9c0-4-3-7-7-7z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="logo-text">DUALDENT</span>
+              <span class="logo-sub">s.r.o.</span>
+            </div>
+          </div>
+          <p class="footer-desc">Moderní zubní ordinace v Uherském Hradišti. Komplexní stomatologická péče pro celou rodinu s individuálním přístupem.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigace</h4>
+          <ul>
+            <li><a href="#o-nas">O nás</a></li>
+            <li><a href="#sluzby">Služby</a></li>
+            <li><a href="#lekari">Lékaři</a></li>
+            <li><a href="#pojistovny">Pojišťovny</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontakt</h4>
+          <ul>
+            <li><a href="tel:+420739790149">+420 739 790 149</a></li>
+            <li><a href="tel:+420572540884">+420 572 540 884</a></li>
+            <li><a href="#">Masarykovo nám. 157/8</a></li>
+            <li><a href="#">Uherské Hradiště</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 DUALDENT s.r.o. — IČ: 03582744. Všechna práva vyhrazena.</p>
+        <p>Web: <a href="https://www.dualdentsro.cz" target="_blank" rel="noopener">dualdentsro.cz</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // NAV SCROLL
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // HAMBURGER
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+    // Close menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // INTERSECTION OBSERVER — fade-in animations
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Hero elements visible immediately
+    document.querySelectorAll('.hero .fade-in').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 100);
+    });
+  </script>
+</body>
+</html>
